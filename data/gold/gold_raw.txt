@@ -1,0 +1,7 @@
+# --- positives (use generated fake identifiers, never real ones) ---
+Ticket #4471: customer says KYC rejected, Aadhaar [[AADHAAR|2345 6789 0124]] attached
+bhai mera PAN [[PAN|ABCPE1234F]] hai, ek baar check kar lo
+Beneficiary: Suresh Kumar | IFSC: [[IFSC|ABCD0123456]] | Mobile: [[PHONE|98765 43210]]
+# --- hard negatives (no markup) ---
+Your order 481516234200 is out for delivery, PIN 577005
+Ref no 123456789012 debited, balance enquiry call 1800 425 1234
