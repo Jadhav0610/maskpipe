@@ -1,6 +1,7 @@
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from maskpipe.detectors.context import score
 from maskpipe.validators.gstin import is_gstin
 from maskpipe.validators.ifsc import is_ifsc
 from maskpipe.validators.pan import is_pan
@@ -17,27 +18,29 @@ class Detection:
     confidence: float = 1.0
 
 
-# (type, regex, validator or None). Longer / more specific types first.
+# (type, regex, validator or None). A number touching letters is an identifier, not PII.
 RULES = [
     ("GSTIN", r"(?<![A-Za-z0-9])\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z](?![A-Za-z0-9])", is_gstin),
     ("PAN", r"(?<![A-Za-z0-9])[A-Z]{5}\d{4}[A-Z](?![A-Za-z0-9])", is_pan),
     ("IFSC", r"(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])", is_ifsc),
-    ("AADHAAR", r"(?<!\d)[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?!\d)", is_aadhaar),
+    ("AADHAAR", r"(?<![A-Za-z0-9])[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?![A-Za-z0-9])", is_aadhaar),
     ("EMAIL", r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", None),
     ("UPI", r"[\w.\-]{2,}@[A-Za-z]{2,}(?![\w.])", is_upi),
-    ("PHONE", r"(?<![\d])(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)", is_indian_mobile),
+    ("PHONE", r"(?<![A-Za-z0-9])(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?![A-Za-z0-9])", is_indian_mobile),
 ]
 _COMPILED = [(t, re.compile(p), v) for t, p, v in RULES]
 
 
-def detect(text: str, validate: bool = True) -> list[Detection]:
+def detect(text, validate=True, use_context=True, min_conf=0.5):
     cands = []
     for etype, rx, validator in _COMPILED:
         for m in rx.finditer(text):
             if validate and validator and not validator(m.group(0)):
                 continue
             cands.append(Detection(m.start(), m.end(), etype))
-    # resolve overlaps: earliest start, then longest span
+    if use_context:
+        cands = [replace(d, confidence=score(text, d)) for d in cands]
+        cands = [d for d in cands if d.confidence >= min_conf]
     cands.sort(key=lambda d: (d.start, -(d.end - d.start)))
     out, last_end = [], -1
     for d in cands:

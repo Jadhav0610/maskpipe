@@ -80,6 +80,10 @@ def neg_num12(rng):
         if not is_valid(n):
             return n
 
+def neg_valid12(rng):          # 12 digits that DO pass Verhoeff
+    payload = rng.choice("23456789") + digits(rng, 10)
+    return payload + check_digit(payload)
+
 
 GEN.update({
     "NEG_ORDER": lambda rng: f"ORD{digits(rng, 10)}",
@@ -88,6 +92,8 @@ GEN.update({
     "NEG_PIN": lambda rng: rng.choice("123456789") + digits(rng, 5),
     "NEG_PHONELIKE": lambda rng: rng.choice("12345") + digits(rng, 9),
     "NEG_NUM12": neg_num12,   # 12 digits, fails Verhoeff (e.g. UPI ref no.)
+    "NEG_VALID12": neg_valid12,
+    "NEG_PH10": lambda rng: rng.choice("6789") + digits(rng, 9),
 })
 
 # ---------- DEV templates (the gold set must NOT reuse these) ----------
@@ -125,6 +131,10 @@ TEMPLATES = {
         "Product <<NEG_SKU>> qty 3, support line ext <<NEG_PHONELIKE>>",
         "invoice id <<NEG_NUM12>> total 4500",
         "tracking number <<NEG_NUM12>> for <<NEG_ORDER>>",
+        "Invoice no <<NEG_VALID12>> generated for the customer",
+        "AWB <<NEG_VALID12>> picked up from warehouse",
+        "Order ref <<NEG_PH10>> confirmed",
+        "txn id <<NEG_PH10>> settled",
     ],
 }
 OCR_SOURCES = ["chat", "email", "log"]
@@ -179,6 +189,3 @@ def main():
     print(f"wrote {len(rows)} rows to {a.out}")
     print(dict(counts))
 
-
-if __name__ == "__main__":
-    main()
