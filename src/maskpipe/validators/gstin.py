@@ -1,4 +1,5 @@
 import re
+
 from .pan import is_pan
 
 _CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"

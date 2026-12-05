@@ -1,4 +1,5 @@
-from maskpipe.validators.verhoeff import is_valid, check_digit, is_aadhaar
+from maskpipe.validators.verhoeff import check_digit, is_aadhaar, is_valid
+
 
 def test_roundtrip():
     payload = "23456789012"

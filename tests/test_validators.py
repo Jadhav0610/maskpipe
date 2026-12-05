@@ -1,8 +1,9 @@
-from maskpipe.validators.pan import is_pan
-from maskpipe.validators.gstin import is_gstin, check_char
+from maskpipe.validators.gstin import check_char, is_gstin
 from maskpipe.validators.ifsc import is_ifsc
+from maskpipe.validators.pan import is_pan
 from maskpipe.validators.phone import is_indian_mobile
 from maskpipe.validators.upi import is_upi
+
 
 def test_pan():
     assert is_pan("ABCPE1234F")
