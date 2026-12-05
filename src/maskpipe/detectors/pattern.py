@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass, replace
 
+from maskpipe.detectors import ner
 from maskpipe.detectors.context import score
 from maskpipe.validators.gstin import is_gstin
 from maskpipe.validators.ifsc import is_ifsc
@@ -31,7 +32,7 @@ RULES = [
 _COMPILED = [(t, re.compile(p), v) for t, p, v in RULES]
 
 
-def detect(text, validate=True, use_context=True, min_conf=0.5):
+def detect(text, validate=True, use_context=True, min_conf=0.5, use_ner=False):
     cands = []
     for etype, rx, validator in _COMPILED:
         for m in rx.finditer(text):
@@ -41,6 +42,8 @@ def detect(text, validate=True, use_context=True, min_conf=0.5):
     if use_context:
         cands = [replace(d, confidence=score(text, d)) for d in cands]
         cands = [d for d in cands if d.confidence >= min_conf]
+    if use_ner:
+        cands += [Detection(s, e, t, c) for s, e, t, c in ner.find(text) if c >= min_conf]
     cands.sort(key=lambda d: (d.start, -(d.end - d.start)))
     out, last_end = [], -1
     for d in cands:

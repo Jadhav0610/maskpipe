@@ -8,3 +8,8 @@ def test_valid_aadhaar_detected_and_random_12_digit_not():
 def test_context_rejects_invoice_number():
     assert not detect("Invoice no 234567890124 generated")        # passes Verhoeff, bad context
     assert detect("Aadhaar: 2345 6789 0124")                      # positive context
+
+def test_person_and_address():
+    t = "Please contact Mr Ramesh Gowda at 12, 3rd Cross, Vidyanagar Layout, Davangere 577005"
+    types = {d.type for d in detect(t, use_ner=True)}
+    assert {"PERSON", "ADDRESS"} <= types

@@ -1,0 +1,15 @@
+nagar
+layout
+cross
+main road
+road
+street
+lane
+colony
+extension
+apartments
+block
+sector
+village
+taluk
+district

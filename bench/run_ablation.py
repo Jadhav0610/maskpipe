@@ -10,6 +10,7 @@ CONFIGS = [
     ("+ validators", {"validate": True, "use_context": False}),
     ("+ context", {"validate": True, "use_context": True}),
     ("context, no validators", {"validate": False, "use_context": True}),
+        ("+ names/address", {"validate": True, "use_context": True, "use_ner": True}),
 ]
 
 path = sys.argv[1] if len(sys.argv) > 1 else "data/synthetic/dev.jsonl"
