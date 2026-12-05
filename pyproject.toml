@@ -8,6 +8,9 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = ["typer", "fastapi", "uvicorn", "pyyaml", "spacy"]
 
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "faker"]
+
 [project.scripts]
 maskpipe = "maskpipe.cli:app"
 
