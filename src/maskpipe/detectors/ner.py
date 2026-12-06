@@ -1,3 +1,11 @@
+"""Gazetteer + cue based detection of person names and postal addresses.
+
+Not a statistical NER model. Rules are deliberately simple and inspectable:
+- PERSON: honorific / cue word before a capitalised name, or a capitalised
+  sequence containing at least one gazetteer name.
+- ADDRESS: comma-separated chunks that end in a 6-digit PIN code and begin at
+  a house/flat/plot-style marker (or an address-vocabulary word).
+"""
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -14,47 +22,139 @@ def _load(name):
     return frozenset(ln.strip().lower() for ln in lines if ln.strip() and not ln.startswith("#"))
 
 
+# ---------------------------------------------------------------- PERSON
 _TOK = r"[A-Z][a-z]{1,}"
-_NAME = rf"{_TOK}(?:\s+{_TOK}){{0,2}}"
-_HONOR = re.compile(rf"\b(?:Mr|Mrs|Ms|Dr|Shri|Smt|Sri)\.?\s+({_NAME})")
-_CTX = re.compile(rf"(?i:name\s*[:=-]|my name is|naam)\s*({_NAME})")
-_SEQ = re.compile(rf"\b{_TOK}(?:\s+{_TOK}){{1,2}}\b")
+_NAME = rf"{_TOK}(?:[ \t]+{_TOK}){{0,2}}(?:[ \t]+[A-HJ-Z]\.?(?![\w/]))?"
+_CUES = (r"(?i:name|naam|customer|beneficiary|applicant|patient|owner|nominee|cc|bcc|attn|"
+         r"attention|contact|dear|hi|hello|hey|thanks|thank you|regards|sincerely|"
+         r"owned by|referred by|called|my name is)")
+_HONOR = re.compile(rf"\b(?:Mr|Mrs|Ms|Dr|Shri|Smt|Sri|Prof|Kumari)\b\.?[ \t]+({_NAME})")
+_CUE = re.compile(rf"\b{_CUES}\b[ \t]*[:=,\-]?\s*({_NAME})")
+_SEQ = re.compile(rf"\b{_TOK}(?:[ \t]+{_TOK}){{1,2}}\b")
+
+NOT_NAMES = {
+    "customer", "sir", "madam", "team", "all", "everyone", "user", "support", "admin",
+    "sales", "service", "services", "manager", "client", "friends", "folks", "there",
+    "again", "you", "sirs", "regards", "sincerely", "thanks",
+}
+STOP_LEAD = NOT_NAMES | {
+    "mr", "mrs", "ms", "dr", "shri", "smt", "sri", "prof", "kumari", "dear", "hi", "hello",
+    "hey", "thank", "contact", "patient", "beneficiary", "applicant", "nominee", "owner",
+    "name", "cc", "attn", "please", "kindly", "ship", "send", "courier", "deliver",
+    "dispatch", "call", "property", "referred", "called", "owned", "the", "this", "that",
+}
+
+
+def _clean_span(text, s, e):
+    """Drop NOT_NAMES / STOP words from the edges of a capitalised span."""
+    toks = [(m.start() + s, m.end() + s, m.group().lower())
+            for m in re.finditer(r"[A-Za-z]+\.?", text[s:e])]
+    while toks and toks[0][2].strip(".") in STOP_LEAD:
+        toks.pop(0)
+    while toks and toks[-1][2].strip(".") in STOP_LEAD:
+        toks.pop()
+    return (toks[0][0], toks[-1][1], [t[2].strip(".") for t in toks]) if toks else None
 
 
 def find_persons(text):
     firsts, lasts = _load("first_names.txt"), _load("surnames.txt")
-    found = {}
-    for rx in (_HONOR, _CTX):          # strong cues: accept directly
+    found = []  # (start, end, conf)
+    for rx in (_HONOR, _CUE):
         for m in rx.finditer(text):
-            found[(m.start(1), m.end(1))] = 0.8
-    for m in _SEQ.finditer(text):      # weak cue: needs a gazetteer hit
-        hits = sum(t in firsts or t in lasts for t in m.group(0).lower().split())
+            cleaned = _clean_span(text, m.start(1), m.end(1))
+            if cleaned and cleaned[2][0] not in NOT_NAMES:
+                found.append((cleaned[0], cleaned[1], 0.8))
+    for m in _SEQ.finditer(text):
+        cleaned = _clean_span(text, m.start(), m.end())
+        if not cleaned or len(cleaned[2]) < 2:
+            continue
+        hits = sum(t in firsts or t in lasts for t in cleaned[2])
         if hits:
-            found.setdefault((m.start(), m.end()), 0.6 if hits == 1 else 0.8)
-    return [(s, e, "PERSON", c) for (s, e), c in found.items()]
+            found.append((cleaned[0], cleaned[1], 0.6 if hits == 1 else 0.8))
+    found.sort(key=lambda x: (-x[2], x[0]))      # strongest evidence first, no overlaps
+    kept = []
+    for s, e, c in found:
+        if not any(s < ke and ks < e for ks, ke, _ in kept):
+            kept.append((s, e, c))
+    return [(s, e, "PERSON", c) for s, e, c in kept]
+
+
+# --------------------------------------------------------------- ADDRESS
+_PIN = re.compile(r"(?<!\w)[1-9]\d{5}(?!\w)")
+_START = re.compile(
+    r"(?:\b(?:H\.?\s?No|Door\s+No|Flat|Plot|House|Shop|Room|SCO|Ward|Near|Opp|Behind|No)\b\.?[ \t]*[\w/-]*"
+    r"|#[ \t]*\d[\w/-]*"
+    r"|\b[A-Z]-\d+\b"
+    r"|\b\d+(?:st|nd|rd|th)?[A-Za-z]?(?:[/-]\d+[A-Za-z]?)*\b)"
+)
+_CHUNK = re.compile(r"[^,:;|]+")
 
 
 @lru_cache
-def _addr_rx():
-    terms = sorted(_load("address_terms.txt"), key=len, reverse=True)
-    if not terms:
-        return None
-    alt = "|".join(re.escape(t) for t in terms)
-    return re.compile(
-        r"(?:\b\d+[A-Za-z]?(?:/\d+)?[,\s]+)?"        # optional house number
-        r"(?:[\w.'-]+[,\s]+){0,2}?"                    # up to 2 words before the term
-        rf"\b(?:{alt})\b"                              # an address term
-        r"(?:[,\s]+[\w.'-]+){0,4}",                    # up to 4 words after (area, city, PIN)
-        re.IGNORECASE,
-    )
+def _term_words():
+    words = set()
+    for term in _load("address_terms.txt"):
+        words.update(term.split())
+    return frozenset(words)
+
+
+def _words(chunk):
+    return [w.strip(".,;:()'\"") for w in chunk.split()]
+
+
+def _acceptable(chunk):
+    ws = [w for w in _words(chunk) if w]
+    if not ws or len(ws) > 8:
+        return False
+    terms = _term_words()
+    return all(w[0].isupper() or any(c.isdigit() for c in w) or w.lower() in terms or w.startswith("#")
+               for w in ws)
+
+
+def _has_term(chunk):
+    terms = _term_words()
+    return any(w.lower() in terms for w in _words(chunk))
 
 
 def find_addresses(text):
-    rx = _addr_rx()
-    if rx is None:
-        return []
-    return [(m.start(), m.end(), "ADDRESS", 0.6) for m in rx.finditer(text)]
+    out = []
+    for pin in _PIN.finditer(text):
+        line_start = text.rfind("\n", 0, pin.start()) + 1
+        win = max(line_start, pin.start() - 200)
+        seg = text[win:pin.start()]
+        picked = []                                   # (start, end), right to left
+        for m in reversed(list(_CHUNK.finditer(seg))):
+            raw = m.group()
+            cs = win + m.start() + (len(raw) - len(raw.lstrip()))
+            ce = win + m.end() - (len(raw) - len(raw.rstrip()))
+            chunk = text[cs:ce]
+            if not chunk:
+                continue
+            if len(picked) >= 6:
+                break
+            if _acceptable(chunk):
+                picked.append((cs, ce))
+                continue
+            mk = _START.search(chunk)                 # prose before a house marker: cut it off
+            if mk and _acceptable(chunk[mk.start():]):
+                picked.append((cs + mk.start(), ce))
+            break
+        picked.reverse()
+        begin = next((i for i, (s, e) in enumerate(picked) if _START.match(text[s:e])), None)
+        has_start = begin is not None
+        if begin is None:
+            begin = next((i for i, (s, e) in enumerate(picked) if _has_term(text[s:e])), None)
+        if begin is None:
+            continue
+        sel = picked[begin:]
+        has_term = any(_has_term(text[s:e]) for s, e in sel)
+        if len(sel) >= 3 or (len(sel) >= 2 and has_start and has_term):
+            out.append((sel[0][0], pin.end(), "ADDRESS", 0.7))
+    return out
 
 
 def find(text):
-    return find_persons(text) + find_addresses(text)
+    addresses = find_addresses(text)
+    persons = [p for p in find_persons(text)
+               if not any(p[0] < a[1] and a[0] < p[1] for a in addresses)]
+    return persons + addresses

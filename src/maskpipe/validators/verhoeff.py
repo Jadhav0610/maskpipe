@@ -18,7 +18,6 @@ def check_digit(payload: str) -> str:
     for i, ch in enumerate(reversed(payload)):
         c = _D[c][_P[(i + 1) % 8][int(ch)]]
     return str(_INV[c])
-
 def is_aadhaar(s: str) -> bool:
-    s = s.replace(" ", "").replace("-", "")
+    s = s.replace(" ", "").replace("-", "").replace(".", "")
     return len(s) == 12 and s.isdigit() and s[0] in "23456789" and is_valid(s)

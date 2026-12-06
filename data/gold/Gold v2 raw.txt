@@ -1,0 +1,74 @@
+# GOLD v2 (held-out). Synthetic identifiers only. Written after the detector was frozen; do not tune on it.
+# Conventions as v1: PERSON = name only; ADDRESS = house/flat marker through PIN; checksum-failing numbers not labelled.
+# --- A. identifiers, new styles ---
+INSERT INTO kyc(name, pan, mobile) VALUES ('[[PERSON|Pranav Tendulkar]]', '[[PAN|ORYAO8932Z]]', '[[PHONE|9921742180]]');
+curl -X POST /verify -d 'uid=[[AADHAAR|879290810031]]&consent=Y'
+| Name | PAN | Phone |\n|---|---|---|\n| [[PERSON|Sunanda Bhide]] | [[PAN|HTAAK7938H]] | [[PHONE|+91 87017 46814]] |
+Forwarded message: my UPI is [[UPI|priya.s@upi]], ping me when done
+Applicant UID no. [[AADHAAR|6019 1614 6108]] (front side of card)
+ಆಧಾರ್ ಸಂಖ್ಯೆ [[AADHAAR|2330 7666 1936]]
+Thanks for registering. Your GST number [[GSTIN|36KCJFA6123W1ZD]] has been saved.
+cheque drawn on IFSC [[IFSC|SBIN0D35L9M]], A/c holder [[PERSON|Zubair Lone]]
+Please WhatsApp the signed form to [[PHONE|+91-9832661663]] today
+user_email=[[EMAIL|s.bhide@innoventa.in]] user_mobile=[[PHONE|6494032699]]
+Mera PAN card number [[PAN|DBECO4095J]] hai aur account [[IFSC|PUNB0EEFNPA]] branch me hai
+For donations: [[UPI|aslam786@upi]] (Google Pay / PhonePe)
+approved by [[PERSON|Rajeshwari Kamat]]; contact [[EMAIL|r.kamat@bankmail.co.in]]
+enrolment complete :: aadhaar=[[AADHAAR|9297-9262-2435]] :: mobile=[[PHONE|7328367916]]
+Vendor master: GSTIN [[GSTIN|27DBQHH6469P2ZZ]] | PAN [[PAN|QFXPE3789T]]
+DM me on [[PHONE|+91 60245 89215]] ya email [[EMAIL|tanmay.k@proton.me]]
+[[AADHAAR|4758 9290 0755]]
+phone no - [[PHONE|08009171452]]
+Refund of Rs 899 initiated to VPA [[UPI|manju1987@oksbi]]
+Please note down: [[PAN|ORLPX2551V]] / [[GSTIN|09CNZPP9096M3ZB]]
+mobile: [[PHONE|06911114656]], alt mobile: [[PHONE|9778188049]]
+pay via [[UPI|kavya.rao@pthdfc]] before Friday
+# --- B. hard negatives ---
+Meter no 517974054296 read on 03/12/2026
+Pallet id 582577356438 moved to rack C4
+Gate pass 833639532277 issued at 09:40
+Rack position 5014217743 verified by night shift
+Drawing no NMUAV5975C revision B approved
+Lot BITPV4954U cleared quality check
+Library card 6902673043 expires next year
+Loyalty tier upgraded, points id 7201718513
+The customer entered 5742 0780 2345 but it failed the check digit
+Please enter your 12 digit number 463166277306 again
+Dr Reddy's Laboratories reported higher quarterly profit
+Sri Lanka tour package starts at Rs 54,999
+Mysore Sandal Soap sales rose in the festive season
+The cross-functional team will block the main road for the film shoot
+Sector 62 metro station has a new layout since Monday
+Extension 4471 is the IT helpdesk
+Version 3.14.159 shipped on 06/12/2026, hash 9f3c2b7a
+epoch 8985753113361 cpu=71% mem=4096MB
+Hello team, please review the attached deck before the 4 pm sync
+Thank You for choosing us. Warm Regards, Customer Care
+Case id 485405810 assigned to the platform group
+Mobile recharge pack 28 days, plan code 7586
+Bangalore Metro Rail Corporation announced a new purple line extension
+Kuvempu University convocation is on Saturday
+IP 192.168.197.71 blocked by firewall
+Waybill 70316028527 dispatched via surface
+# --- C. names and addresses ---
+Please ship to [[PERSON|Pranav Tendulkar]], [[ADDRESS|Flat 7B, Lakeview Residency, Ashok Nagar, Mangaluru 575006]]
+Registered office: [[ADDRESS|2nd Floor, Brigade Gateway, Rajajinagar, Bengaluru 560010]]
+Dear [[PERSON|Sunanda Bhide]], your parcel is at the [[ADDRESS|Sadashiv Peth, Pune 411030]] hub
+Nominee: [[PERSON|Tanmay Kulkarni]] | Address: [[ADDRESS|House 22, Gokul Layout, Hosur Road, Hubballi 580030]]
+Landlord [[PERSON|Zubair Lone]] lives at [[ADDRESS|Plot 9, Lal Chowk Extension, Srinagar 190001]]
+delivery address - [[ADDRESS|A-12, Lajpat Vihar, New Delhi 110024]], call before coming
+Owner: Mr [[PERSON|Harsha Vardhan]], [[ADDRESS|No. 18, 5th Main, Saraswathipuram, Mysuru 570009]]
+Courier delivered to [[ADDRESS|Shop 4, Ganesh Market, Station Road, Belagavi 590001]] at noon
+signed by [[PERSON|Rajeshwari Kamat]] on 02/12/2026
+met [[PERSON|Zubair Ahmed Lone]] yesterday about the lease
+[[PERSON|Kavita]] and [[PERSON|Nagesh Rao]] are joining the call
+Contact person: [[PERSON|Imtiaz Pathan]]
+Sold to: [[PERSON|Bhavya Raghunath]]\nBill to: [[ADDRESS|14, Temple Road, Malleshwaram, Bengaluru 560003]]
+Patient: [[PERSON|Lavanya Krishnaswamy]], age 34, attender [[PERSON|Murali Krishnaswamy]]
+Plot 14, Kuvempu Nagar, Shivamogga (no PIN given) - client [[PERSON|Rekha Bai]]
+yaha bhejo: [[ADDRESS|H-45, Rajouri Garden, Delhi 110027]], [[PERSON|Gurmeet Arora]] ke naam pe
+Customer Name: [[PERSON|Aditi Phadke]] / Mobile: [[PHONE|07887791378]]
+Name : [[PERSON|Venkata Subbarao]]
+[[PERSON|Meghana Gowda]], [[ADDRESS|#56, 3rd Cross, JP Nagar 2nd Phase, Bengaluru 560078]]
+Interview panel: Dr [[PERSON|Anirudh Hosmani]], Prof [[PERSON|Kalpana Joglekar]]
+Please call [[PERSON|Shailesh Kothari]] on [[PHONE|88288 84469]]
