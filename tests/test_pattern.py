@@ -13,3 +13,7 @@ def test_person_and_address():
     t = "Please contact Mr Ramesh Gowda at 12, 3rd Cross, Vidyanagar Layout, Davangere 577005"
     types = {d.type for d in detect(t, use_ner=True)}
     assert {"PERSON", "ADDRESS"} <= types
+
+def test_ner_does_not_swallow_email():
+    t = "Contact Mr Ramesh Gowda ramesh.gowda@example.com"
+    assert any(d.type == "EMAIL" for d in detect(t, use_ner=True))

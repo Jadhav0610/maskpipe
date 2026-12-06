@@ -43,7 +43,10 @@ def detect(text, validate=True, use_context=True, min_conf=0.5, use_ner=False):
         cands = [replace(d, confidence=score(text, d)) for d in cands]
         cands = [d for d in cands if d.confidence >= min_conf]
     if use_ner:
-        cands += [Detection(s, e, t, c) for s, e, t, c in ner.find(text) if c >= min_conf]
+        ner_found = [Detection(s, e, t, c) for s, e, t, c in ner.find(text) if c >= min_conf]
+        # NER spans are weaker than validated patterns: drop any that overlap one
+        cands += [n for n in ner_found
+                  if not any(n.start < p.end and p.start < n.end for p in cands)]
     cands.sort(key=lambda d: (d.start, -(d.end - d.start)))
     out, last_end = [], -1
     for d in cands:

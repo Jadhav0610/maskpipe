@@ -4,4 +4,128 @@ bhai mera PAN [[PAN|ABCPE1234F]] hai, ek baar check kar lo
 Beneficiary: Suresh Kumar | IFSC: [[IFSC|ABCD0123456]] | Mobile: [[PHONE|98765 43210]]
 # --- hard negatives (no markup) ---
 Your order 481516234200 is out for delivery, PIN 577005
-Ref no 123456789012 debited, balance enquiry call 1800 425 1234
+Ref no 123456789012 debited, balance enquiry call 1800 425 1234# GOLD SET. Synthetic identifiers only (checksums valid where relevant). Not real people.
+# Conventions: PERSON = name only, no honorific. ADDRESS = from house/flat number through PIN. Numbers failing their checksum are NOT labelled.
+# Hard negatives have no markup.
+# --- A. identifiers with context, varied styles ---
+Ticket #4471: customer says KYC got rejected, Aadhaar [[AADHAAR|7260 1815 9082]] attached in the mail
+bhai mera PAN [[PAN|GBCTN1318N]] hai, ek baar check kar lo
+Beneficiary: [[PERSON|Suresh Kumar]] | IFSC: [[IFSC|SBIN0HODZDO]] | Mobile: [[PHONE|06824628194]]
+UIDAI e-KYC response uid=[[AADHAAR|419935181906]] status=FAILED reason=biometric_mismatch
+Please share your PAN card number ([[PAN|TGPTY5797L]]) for TDS purposes.
+GST invoice raised against GSTIN [[GSTIN|36HZFCC9487K3ZA]] for FY 2025-26
+Refund will be credited to [[UPI|shreyas.hegde@ibl]] within 3 working days
+WhatsApp me on [[PHONE|6186252760]] for the quote
+Cust ph: [[PHONE|+91-8559797114]] / alt: [[PHONE|+91 60497 46507]]
+customer:\n  name: [[PERSON|Pooja Deshmukh]]\n  mobile: [[PHONE|+91-7917034236]]\n  pan: [[PAN|PCFAM8426R]]
+ValueError: invalid PAN [[PAN|IWNFV6321F]] for user [[EMAIL|rohit.bansal92@gmail.com]]
+Rs.4,500 debited from A/c XX1234 to VPA [[UPI|priya.s@okhdfcbank]] on 04-12-26. Ref 507924402685. Not you? Call 1800 258 1234
+आधार संख्या: [[AADHAAR|7289 0786 6664]]
+मेरा पैन नंबर [[PAN|DPUTB3137F]] है
+मोबाइल नंबर [[PHONE|6590109281]] पर संपर्क करें
+Reach me at [[EMAIL|n.krishnamurthy@acmecorp.co.in]] after 6pm
+Vendor GSTIN: [[GSTIN|24TACCT6245T2Z5]], Bank IFSC: [[IFSC|BARB0HH5344]]
+Pay to [[UPI|manju1987@paytm]] or scan the QR
+adhaar no. [[AADHAAR|4154-7280-3851]] (self attested copy enclosed)
+IFSC code of my branch is [[IFSC|ICIC08B7TFQ]], please update the mandate
+PAN: [[PAN|QLFFY3888K]]; Mobile: [[PHONE|7933633875]]; Email: [[EMAIL|fatima.sheikh@outlook.com]]
+{"customer_id": "C-90211", "aadhaar": "[[AADHAAR|247439575515]]", "state": "KA"}
+Dear [[PERSON|Anitha Krishnamurthy]], your policy is now linked to PAN [[PAN|HDHAG5379T]].
+Nominee mobile [[PHONE|+91 67511 63726]], nominee PAN [[PAN|CZXTO6122E]]
+Sent [[UPI|rohit_b@ybl]] the amount, she says nothing came
+kindly verify GST no [[GSTIN|03OZUPT9752R3ZJ]] on the portal
+email: [[EMAIL|harish.shetty@kmcmanipal.edu]], contact: [[PHONE|+91 70018 26330]]
+My aadhar is [[AADHAAR|5483 9548 6205]] and phone [[PHONE|08798682828]], link them please
+UPI id for salary: [[UPI|vikram.j@ybl]]
+[WARN] kyc-service pan_mismatch input=[[PAN|YFTPY2227T]] expected=NULL
+# --- B. valid identifiers with NO context word nearby ---
+Sl.No,Remarks,ID\n1,verified,[[AADHAAR|3805 8887 1808]]
+Call [[PHONE|+91-7340187801]] between 10 and 5
+Meeting bridge line is [[PHONE|+91 89898 34788]], passcode 4471
+id,value\n17,[[PAN|ZPQCW8483O]]
+row 14: [[AADHAAR|4616 7513 6135]], [[PAN|VJZPY2524E]]
+[[GSTIN|09HXDTP2326Q2ZI]]
+Sent from my phone [[PHONE|+91-8635515058]]
+details attached: [[IFSC|BARB0BYV7S6]], A/c ending 4471
+x,[[AADHAAR|313114402422]],approved
+ok done. [[PHONE|+91 94628 89751]]
+# --- C. formatting variants (expected to be hard) ---
+Aadhaar: [[AADHAAR|2261  4014 1939]]
+Aadhaar number [[AADHAAR|3417.0586.4928]]
+UID: [[AADHAAR|28312402 3447]]
+pan no [[PAN|qygho8245z]]
+mobile [[PHONE|98450.12345]]
+customer upi [[UPI|shreyas.hegde@fbl]]
+send it to [[UPI|kavya.rao@fbl]] thanks
+# --- D. hard negatives: look like PII, are not ---
+Dispatch code 288387371674 generated for the consignment, ETA Monday
+Consignment no. 884335326502 booked via speed post
+Parcel handover token 401462016849 valid till 6pm
+aadhaar number entered was 5407 2247 0455 which is invalid, please re-enter
+Mobile: 4123456789 (landline extension, not a cell number)
+helpline mobile 1800 258 1234 toll free
+SKU RKHPJ3520K restocked in warehouse 3
+Part no. MCPHQ3380C backordered until January
+Deliver to Dharwad 580001, PIN 580001 confirmed
+Total Rs. 1,25,000.00 payable by 31-12-2026
+Total bytes transferred: 9123456780
+ts=1733480123456 level=info msg=cache_miss
+connected to 10.24.113.201:5432 using tls v1.3
+build v2.14.6 deployed on 04/12/2026 at 14:05
+the dashboard layout was updated after feedback
+please cross-check the entries before submitting
+Block B of the quarterly report needs review
+Main road closed due to waterlogging near Hebbal this morning
+Karnataka State Road Transport Corporation announced new routes
+Hubli Junction platform 3 is under renovation
+Bangalore Central Library opens at 9 am
+Tata Motors and Infosys Limited reported quarterly results
+Mysore Pak and dosa were served at the event
+Dear Customer, Thank You for shopping with us. Happy Diwali Wishes!
+ssh deploy@staging-server and restart the worker
+Sample GSTIN shown in the UI placeholder: 29ABCDE1234F1Z0
+Order 4126906044 has shipped, invoice INV-31982965
+txn id 724920868288 settled at 10:42
+Support ticket 9093100 escalated to L2
+Employee code KA251678, department Finance
+vehicle KA09AB0083 entered gate 2
+meeting at 4pm in conference room 2, sector report attached
+Reference 940718818174 cleared by the bank
+# --- E. names and addresses ---
+Applicant name: [[PERSON|Manjunath Gowda]], resident of [[ADDRESS|No. 45, 2nd Cross, Vijayanagar, Mysuru 570017]]
+Please deliver to [[PERSON|Kavya Rao]], [[ADDRESS|Flat 302, Sai Krupa Apartments, Kothrud, Pune 411038]]
+Shri [[PERSON|Basavaraj Patil]] lives at [[ADDRESS|21/3, Gandhi Nagar Extension, Hubballi 580020]]
+Courier to [[ADDRESS|H.No 8-2-120/4, Road No. 12, Banjara Hills, Hyderabad 500034]] attn [[PERSON|Imran Pasha]]
+Site office: [[ADDRESS|B-14, Sector 22, Noida 201301]]
+Smt. [[PERSON|Meenakshi Sundaram]], [[ADDRESS|Plot 7, Anna Salai, Teynampet, Chennai 600018]]
+ship to [[ADDRESS|Door No 5/221, Mavoor Road, Kozhikode 673004]]
+Regards,\n[[PERSON|Ananya Chatterjee]]\n[[ADDRESS|17 Park Street, Kolkata 700016]]
+Address: [[ADDRESS|C-203, Shanti Residency, Satellite Road, Ahmedabad 380015]]
+[[PERSON|Latha Reddy]] stays near the school, [[ADDRESS|#1203, 4th Block, Jayanagar, Bengaluru 560011]]
+Property at [[ADDRESS|SCO 45, Phase 7, Mohali 160061]] is owned by [[PERSON|Gurpreet Singh]]
+Name: [[PERSON|Zainab Khan]]
+Customer: [[PERSON|Chandrashekar Naik]]
+mera naam [[PERSON|Vikram Joshi]] hai aur mera number [[PHONE|+91 64333 77617]] hai
+naam: [[PERSON|Kavya R]]
+[[PERSON|Deepa Nair]] called yesterday about the refund
+Thanks [[PERSON|Rakesh Yadav]], we will update you soon
+CC: [[PERSON|Sneha Kulkarni]], [[PERSON|Joseph Mathew]]
+Beneficiary [[PERSON|Tenzin Dorjee]] A/c opened at [[IFSC|SBIN0MEJVQT]]
+name,city\n[[PERSON|Nandini Iyer]],Mysuru\n[[PERSON|Rohit Bansal]],Jaipur
+Mr [[PERSON|Prakash Jha]] of [[ADDRESS|Ward 9, Kankarbagh Colony, Patna 800020]] filed the complaint
+kal [[PERSON|Shreyas Hegde]] ko call karna, wo [[ADDRESS|12th Main, Vidyanagar Layout, Davangere 577005]] pe rehta hai
+Referred by Dr. [[PERSON|Revathi Menon]]
+Patient [[PERSON|Abdul Rahman]] was discharged on Friday
+Contact [[PERSON|Harish Shetty]] on [[PHONE|07070741374]] or [[EMAIL|harish.shetty@kmcmanipal.edu]]
+Dispatch to [[ADDRESS|Near Government High School, Hosahalli village, Harihar taluk 577601]]
+# --- F. mixed and Hinglish ---
+yaar [[PERSON|Rahul Verma]] ka upi [[UPI|vikram.j@paytm]] hai, 500 bhej de
+bhai order ID 7718341704 ka status batao, kal se pending hai
+mera aadhaar [[AADHAAR|9187 4633 1917]] hai, update kar do please
+PAN [[PAN|EXQHL2984D]] aur GST [[GSTIN|24HPPTA2077M2Z9]] dono verify karo
+[[PERSON|Divya Shetty]] - [[PHONE|+91-7656515055]] - [[EMAIL|divya.s@gmail.com]]
+sir mera account number nahi, UPI [[UPI|priya.s@oksbi]] pe bhej dijiye
+Hi team, onboarding [[PERSON|Arjun Mehta]], PAN [[PAN|WAXHI5166S]], mobile [[PHONE|65640 41042]]
+tracking id 468535606883 par parcel kahan hai
+KYC done for [[PERSON|Fatima Sheikh]] aadhaar [[AADHAAR|3067 9247 0829]]
+call back on [[PHONE|+91 77654 44463]] aur WhatsApp pe [[PHONE|09861221387]]

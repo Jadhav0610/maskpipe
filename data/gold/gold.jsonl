@@ -1,0 +1,121 @@
+{"id": 1, "text": "Ticket #4471: customer says KYC rejected, Aadhaar 2345 6789 0124 attached", "entities": [{"start": 50, "end": 64, "type": "AADHAAR", "text": "2345 6789 0124"}]}
+{"id": 2, "text": "bhai mera PAN ABCPE1234F hai, ek baar check kar lo", "entities": [{"start": 14, "end": 24, "type": "PAN", "text": "ABCPE1234F"}]}
+{"id": 3, "text": "Beneficiary: Suresh Kumar | IFSC: ABCD0123456 | Mobile: 98765 43210", "entities": [{"start": 34, "end": 45, "type": "IFSC", "text": "ABCD0123456"}, {"start": 56, "end": 67, "type": "PHONE", "text": "98765 43210"}]}
+{"id": 5, "text": "Your order 481516234200 is out for delivery, PIN 577005", "entities": []}
+{"id": 6, "text": "Ref no 123456789012 debited, balance enquiry call 1800 425 1234# GOLD SET. Synthetic identifiers only (checksums valid where relevant). Not real people.", "entities": []}
+{"id": 10, "text": "Ticket #4471: customer says KYC got rejected, Aadhaar 7260 1815 9082 attached in the mail", "entities": [{"start": 54, "end": 68, "type": "AADHAAR", "text": "7260 1815 9082"}]}
+{"id": 11, "text": "bhai mera PAN GBCTN1318N hai, ek baar check kar lo", "entities": [{"start": 14, "end": 24, "type": "PAN", "text": "GBCTN1318N"}]}
+{"id": 12, "text": "Beneficiary: Suresh Kumar | IFSC: SBIN0HODZDO | Mobile: 06824628194", "entities": [{"start": 13, "end": 25, "type": "PERSON", "text": "Suresh Kumar"}, {"start": 34, "end": 45, "type": "IFSC", "text": "SBIN0HODZDO"}, {"start": 56, "end": 67, "type": "PHONE", "text": "06824628194"}]}
+{"id": 13, "text": "UIDAI e-KYC response uid=419935181906 status=FAILED reason=biometric_mismatch", "entities": [{"start": 25, "end": 37, "type": "AADHAAR", "text": "419935181906"}]}
+{"id": 14, "text": "Please share your PAN card number (TGPTY5797L) for TDS purposes.", "entities": [{"start": 35, "end": 45, "type": "PAN", "text": "TGPTY5797L"}]}
+{"id": 15, "text": "GST invoice raised against GSTIN 36HZFCC9487K3ZA for FY 2025-26", "entities": [{"start": 33, "end": 48, "type": "GSTIN", "text": "36HZFCC9487K3ZA"}]}
+{"id": 16, "text": "Refund will be credited to shreyas.hegde@ibl within 3 working days", "entities": [{"start": 27, "end": 44, "type": "UPI", "text": "shreyas.hegde@ibl"}]}
+{"id": 17, "text": "WhatsApp me on 6186252760 for the quote", "entities": [{"start": 15, "end": 25, "type": "PHONE", "text": "6186252760"}]}
+{"id": 18, "text": "Cust ph: +91-8559797114 / alt: +91 60497 46507", "entities": [{"start": 9, "end": 23, "type": "PHONE", "text": "+91-8559797114"}, {"start": 31, "end": 46, "type": "PHONE", "text": "+91 60497 46507"}]}
+{"id": 19, "text": "customer:\n  name: Pooja Deshmukh\n  mobile: +91-7917034236\n  pan: PCFAM8426R", "entities": [{"start": 18, "end": 32, "type": "PERSON", "text": "Pooja Deshmukh"}, {"start": 43, "end": 57, "type": "PHONE", "text": "+91-7917034236"}, {"start": 65, "end": 75, "type": "PAN", "text": "PCFAM8426R"}]}
+{"id": 20, "text": "ValueError: invalid PAN IWNFV6321F for user rohit.bansal92@gmail.com", "entities": [{"start": 24, "end": 34, "type": "PAN", "text": "IWNFV6321F"}, {"start": 44, "end": 68, "type": "EMAIL", "text": "rohit.bansal92@gmail.com"}]}
+{"id": 21, "text": "Rs.4,500 debited from A/c XX1234 to VPA priya.s@okhdfcbank on 04-12-26. Ref 507924402685. Not you? Call 1800 258 1234", "entities": [{"start": 40, "end": 58, "type": "UPI", "text": "priya.s@okhdfcbank"}]}
+{"id": 22, "text": "आधार संख्या: 7289 0786 6664", "entities": [{"start": 13, "end": 27, "type": "AADHAAR", "text": "7289 0786 6664"}]}
+{"id": 23, "text": "मेरा पैन नंबर DPUTB3137F है", "entities": [{"start": 14, "end": 24, "type": "PAN", "text": "DPUTB3137F"}]}
+{"id": 24, "text": "मोबाइल नंबर 6590109281 पर संपर्क करें", "entities": [{"start": 12, "end": 22, "type": "PHONE", "text": "6590109281"}]}
+{"id": 25, "text": "Reach me at n.krishnamurthy@acmecorp.co.in after 6pm", "entities": [{"start": 12, "end": 42, "type": "EMAIL", "text": "n.krishnamurthy@acmecorp.co.in"}]}
+{"id": 26, "text": "Vendor GSTIN: 24TACCT6245T2Z5, Bank IFSC: BARB0HH5344", "entities": [{"start": 14, "end": 29, "type": "GSTIN", "text": "24TACCT6245T2Z5"}, {"start": 42, "end": 53, "type": "IFSC", "text": "BARB0HH5344"}]}
+{"id": 27, "text": "Pay to manju1987@paytm or scan the QR", "entities": [{"start": 7, "end": 22, "type": "UPI", "text": "manju1987@paytm"}]}
+{"id": 28, "text": "adhaar no. 4154-7280-3851 (self attested copy enclosed)", "entities": [{"start": 11, "end": 25, "type": "AADHAAR", "text": "4154-7280-3851"}]}
+{"id": 29, "text": "IFSC code of my branch is ICIC08B7TFQ, please update the mandate", "entities": [{"start": 26, "end": 37, "type": "IFSC", "text": "ICIC08B7TFQ"}]}
+{"id": 30, "text": "PAN: QLFFY3888K; Mobile: 7933633875; Email: fatima.sheikh@outlook.com", "entities": [{"start": 5, "end": 15, "type": "PAN", "text": "QLFFY3888K"}, {"start": 25, "end": 35, "type": "PHONE", "text": "7933633875"}, {"start": 44, "end": 69, "type": "EMAIL", "text": "fatima.sheikh@outlook.com"}]}
+{"id": 31, "text": "{\"customer_id\": \"C-90211\", \"aadhaar\": \"247439575515\", \"state\": \"KA\"}", "entities": [{"start": 39, "end": 51, "type": "AADHAAR", "text": "247439575515"}]}
+{"id": 32, "text": "Dear Anitha Krishnamurthy, your policy is now linked to PAN HDHAG5379T.", "entities": [{"start": 5, "end": 25, "type": "PERSON", "text": "Anitha Krishnamurthy"}, {"start": 60, "end": 70, "type": "PAN", "text": "HDHAG5379T"}]}
+{"id": 33, "text": "Nominee mobile +91 67511 63726, nominee PAN CZXTO6122E", "entities": [{"start": 15, "end": 30, "type": "PHONE", "text": "+91 67511 63726"}, {"start": 44, "end": 54, "type": "PAN", "text": "CZXTO6122E"}]}
+{"id": 34, "text": "Sent rohit_b@ybl the amount, she says nothing came", "entities": [{"start": 5, "end": 16, "type": "UPI", "text": "rohit_b@ybl"}]}
+{"id": 35, "text": "kindly verify GST no 03OZUPT9752R3ZJ on the portal", "entities": [{"start": 21, "end": 36, "type": "GSTIN", "text": "03OZUPT9752R3ZJ"}]}
+{"id": 36, "text": "email: harish.shetty@kmcmanipal.edu, contact: +91 70018 26330", "entities": [{"start": 7, "end": 35, "type": "EMAIL", "text": "harish.shetty@kmcmanipal.edu"}, {"start": 46, "end": 61, "type": "PHONE", "text": "+91 70018 26330"}]}
+{"id": 37, "text": "My aadhar is 5483 9548 6205 and phone 08798682828, link them please", "entities": [{"start": 13, "end": 27, "type": "AADHAAR", "text": "5483 9548 6205"}, {"start": 38, "end": 49, "type": "PHONE", "text": "08798682828"}]}
+{"id": 38, "text": "UPI id for salary: vikram.j@ybl", "entities": [{"start": 19, "end": 31, "type": "UPI", "text": "vikram.j@ybl"}]}
+{"id": 39, "text": "[WARN] kyc-service pan_mismatch input=YFTPY2227T expected=NULL", "entities": [{"start": 38, "end": 48, "type": "PAN", "text": "YFTPY2227T"}]}
+{"id": 41, "text": "Sl.No,Remarks,ID\n1,verified,3805 8887 1808", "entities": [{"start": 28, "end": 42, "type": "AADHAAR", "text": "3805 8887 1808"}]}
+{"id": 42, "text": "Call +91-7340187801 between 10 and 5", "entities": [{"start": 5, "end": 19, "type": "PHONE", "text": "+91-7340187801"}]}
+{"id": 43, "text": "Meeting bridge line is +91 89898 34788, passcode 4471", "entities": [{"start": 23, "end": 38, "type": "PHONE", "text": "+91 89898 34788"}]}
+{"id": 44, "text": "id,value\n17,ZPQCW8483O", "entities": [{"start": 12, "end": 22, "type": "PAN", "text": "ZPQCW8483O"}]}
+{"id": 45, "text": "row 14: 4616 7513 6135, VJZPY2524E", "entities": [{"start": 8, "end": 22, "type": "AADHAAR", "text": "4616 7513 6135"}, {"start": 24, "end": 34, "type": "PAN", "text": "VJZPY2524E"}]}
+{"id": 46, "text": "09HXDTP2326Q2ZI", "entities": [{"start": 0, "end": 15, "type": "GSTIN", "text": "09HXDTP2326Q2ZI"}]}
+{"id": 47, "text": "Sent from my phone +91-8635515058", "entities": [{"start": 19, "end": 33, "type": "PHONE", "text": "+91-8635515058"}]}
+{"id": 48, "text": "details attached: BARB0BYV7S6, A/c ending 4471", "entities": [{"start": 18, "end": 29, "type": "IFSC", "text": "BARB0BYV7S6"}]}
+{"id": 49, "text": "x,313114402422,approved", "entities": [{"start": 2, "end": 14, "type": "AADHAAR", "text": "313114402422"}]}
+{"id": 50, "text": "ok done. +91 94628 89751", "entities": [{"start": 9, "end": 24, "type": "PHONE", "text": "+91 94628 89751"}]}
+{"id": 52, "text": "Aadhaar: 2261  4014 1939", "entities": [{"start": 9, "end": 24, "type": "AADHAAR", "text": "2261  4014 1939"}]}
+{"id": 53, "text": "Aadhaar number 3417.0586.4928", "entities": [{"start": 15, "end": 29, "type": "AADHAAR", "text": "3417.0586.4928"}]}
+{"id": 54, "text": "UID: 28312402 3447", "entities": [{"start": 5, "end": 18, "type": "AADHAAR", "text": "28312402 3447"}]}
+{"id": 55, "text": "pan no qygho8245z", "entities": [{"start": 7, "end": 17, "type": "PAN", "text": "qygho8245z"}]}
+{"id": 56, "text": "mobile 98450.12345", "entities": [{"start": 7, "end": 18, "type": "PHONE", "text": "98450.12345"}]}
+{"id": 57, "text": "customer upi shreyas.hegde@fbl", "entities": [{"start": 13, "end": 30, "type": "UPI", "text": "shreyas.hegde@fbl"}]}
+{"id": 58, "text": "send it to kavya.rao@fbl thanks", "entities": [{"start": 11, "end": 24, "type": "UPI", "text": "kavya.rao@fbl"}]}
+{"id": 60, "text": "Dispatch code 288387371674 generated for the consignment, ETA Monday", "entities": []}
+{"id": 61, "text": "Consignment no. 884335326502 booked via speed post", "entities": []}
+{"id": 62, "text": "Parcel handover token 401462016849 valid till 6pm", "entities": []}
+{"id": 63, "text": "aadhaar number entered was 5407 2247 0455 which is invalid, please re-enter", "entities": []}
+{"id": 64, "text": "Mobile: 4123456789 (landline extension, not a cell number)", "entities": []}
+{"id": 65, "text": "helpline mobile 1800 258 1234 toll free", "entities": []}
+{"id": 66, "text": "SKU RKHPJ3520K restocked in warehouse 3", "entities": []}
+{"id": 67, "text": "Part no. MCPHQ3380C backordered until January", "entities": []}
+{"id": 68, "text": "Deliver to Dharwad 580001, PIN 580001 confirmed", "entities": []}
+{"id": 69, "text": "Total Rs. 1,25,000.00 payable by 31-12-2026", "entities": []}
+{"id": 70, "text": "Total bytes transferred: 9123456780", "entities": []}
+{"id": 71, "text": "ts=1733480123456 level=info msg=cache_miss", "entities": []}
+{"id": 72, "text": "connected to 10.24.113.201:5432 using tls v1.3", "entities": []}
+{"id": 73, "text": "build v2.14.6 deployed on 04/12/2026 at 14:05", "entities": []}
+{"id": 74, "text": "the dashboard layout was updated after feedback", "entities": []}
+{"id": 75, "text": "please cross-check the entries before submitting", "entities": []}
+{"id": 76, "text": "Block B of the quarterly report needs review", "entities": []}
+{"id": 77, "text": "Main road closed due to waterlogging near Hebbal this morning", "entities": []}
+{"id": 78, "text": "Karnataka State Road Transport Corporation announced new routes", "entities": []}
+{"id": 79, "text": "Hubli Junction platform 3 is under renovation", "entities": []}
+{"id": 80, "text": "Bangalore Central Library opens at 9 am", "entities": []}
+{"id": 81, "text": "Tata Motors and Infosys Limited reported quarterly results", "entities": []}
+{"id": 82, "text": "Mysore Pak and dosa were served at the event", "entities": []}
+{"id": 83, "text": "Dear Customer, Thank You for shopping with us. Happy Diwali Wishes!", "entities": []}
+{"id": 84, "text": "ssh deploy@staging-server and restart the worker", "entities": []}
+{"id": 85, "text": "Sample GSTIN shown in the UI placeholder: 29ABCDE1234F1Z0", "entities": []}
+{"id": 86, "text": "Order 4126906044 has shipped, invoice INV-31982965", "entities": []}
+{"id": 87, "text": "txn id 724920868288 settled at 10:42", "entities": []}
+{"id": 88, "text": "Support ticket 9093100 escalated to L2", "entities": []}
+{"id": 89, "text": "Employee code KA251678, department Finance", "entities": []}
+{"id": 90, "text": "vehicle KA09AB0083 entered gate 2", "entities": []}
+{"id": 91, "text": "meeting at 4pm in conference room 2, sector report attached", "entities": []}
+{"id": 92, "text": "Reference 940718818174 cleared by the bank", "entities": []}
+{"id": 94, "text": "Applicant name: Manjunath Gowda, resident of No. 45, 2nd Cross, Vijayanagar, Mysuru 570017", "entities": [{"start": 16, "end": 31, "type": "PERSON", "text": "Manjunath Gowda"}, {"start": 45, "end": 90, "type": "ADDRESS", "text": "No. 45, 2nd Cross, Vijayanagar, Mysuru 570017"}]}
+{"id": 95, "text": "Please deliver to Kavya Rao, Flat 302, Sai Krupa Apartments, Kothrud, Pune 411038", "entities": [{"start": 18, "end": 27, "type": "PERSON", "text": "Kavya Rao"}, {"start": 29, "end": 81, "type": "ADDRESS", "text": "Flat 302, Sai Krupa Apartments, Kothrud, Pune 411038"}]}
+{"id": 96, "text": "Shri Basavaraj Patil lives at 21/3, Gandhi Nagar Extension, Hubballi 580020", "entities": [{"start": 5, "end": 20, "type": "PERSON", "text": "Basavaraj Patil"}, {"start": 30, "end": 75, "type": "ADDRESS", "text": "21/3, Gandhi Nagar Extension, Hubballi 580020"}]}
+{"id": 97, "text": "Courier to H.No 8-2-120/4, Road No. 12, Banjara Hills, Hyderabad 500034 attn Imran Pasha", "entities": [{"start": 11, "end": 71, "type": "ADDRESS", "text": "H.No 8-2-120/4, Road No. 12, Banjara Hills, Hyderabad 500034"}, {"start": 77, "end": 88, "type": "PERSON", "text": "Imran Pasha"}]}
+{"id": 98, "text": "Site office: B-14, Sector 22, Noida 201301", "entities": [{"start": 13, "end": 42, "type": "ADDRESS", "text": "B-14, Sector 22, Noida 201301"}]}
+{"id": 99, "text": "Smt. Meenakshi Sundaram, Plot 7, Anna Salai, Teynampet, Chennai 600018", "entities": [{"start": 5, "end": 23, "type": "PERSON", "text": "Meenakshi Sundaram"}, {"start": 25, "end": 70, "type": "ADDRESS", "text": "Plot 7, Anna Salai, Teynampet, Chennai 600018"}]}
+{"id": 100, "text": "ship to Door No 5/221, Mavoor Road, Kozhikode 673004", "entities": [{"start": 8, "end": 52, "type": "ADDRESS", "text": "Door No 5/221, Mavoor Road, Kozhikode 673004"}]}
+{"id": 101, "text": "Regards,\nAnanya Chatterjee\n17 Park Street, Kolkata 700016", "entities": [{"start": 9, "end": 26, "type": "PERSON", "text": "Ananya Chatterjee"}, {"start": 27, "end": 57, "type": "ADDRESS", "text": "17 Park Street, Kolkata 700016"}]}
+{"id": 102, "text": "Address: C-203, Shanti Residency, Satellite Road, Ahmedabad 380015", "entities": [{"start": 9, "end": 66, "type": "ADDRESS", "text": "C-203, Shanti Residency, Satellite Road, Ahmedabad 380015"}]}
+{"id": 103, "text": "Latha Reddy stays near the school, #1203, 4th Block, Jayanagar, Bengaluru 560011", "entities": [{"start": 0, "end": 11, "type": "PERSON", "text": "Latha Reddy"}, {"start": 35, "end": 80, "type": "ADDRESS", "text": "#1203, 4th Block, Jayanagar, Bengaluru 560011"}]}
+{"id": 104, "text": "Property at SCO 45, Phase 7, Mohali 160061 is owned by Gurpreet Singh", "entities": [{"start": 12, "end": 42, "type": "ADDRESS", "text": "SCO 45, Phase 7, Mohali 160061"}, {"start": 55, "end": 69, "type": "PERSON", "text": "Gurpreet Singh"}]}
+{"id": 105, "text": "Name: Zainab Khan", "entities": [{"start": 6, "end": 17, "type": "PERSON", "text": "Zainab Khan"}]}
+{"id": 106, "text": "Customer: Chandrashekar Naik", "entities": [{"start": 10, "end": 28, "type": "PERSON", "text": "Chandrashekar Naik"}]}
+{"id": 107, "text": "mera naam Vikram Joshi hai aur mera number +91 64333 77617 hai", "entities": [{"start": 10, "end": 22, "type": "PERSON", "text": "Vikram Joshi"}, {"start": 43, "end": 58, "type": "PHONE", "text": "+91 64333 77617"}]}
+{"id": 108, "text": "naam: Kavya R", "entities": [{"start": 6, "end": 13, "type": "PERSON", "text": "Kavya R"}]}
+{"id": 109, "text": "Deepa Nair called yesterday about the refund", "entities": [{"start": 0, "end": 10, "type": "PERSON", "text": "Deepa Nair"}]}
+{"id": 110, "text": "Thanks Rakesh Yadav, we will update you soon", "entities": [{"start": 7, "end": 19, "type": "PERSON", "text": "Rakesh Yadav"}]}
+{"id": 111, "text": "CC: Sneha Kulkarni, Joseph Mathew", "entities": [{"start": 4, "end": 18, "type": "PERSON", "text": "Sneha Kulkarni"}, {"start": 20, "end": 33, "type": "PERSON", "text": "Joseph Mathew"}]}
+{"id": 112, "text": "Beneficiary Tenzin Dorjee A/c opened at SBIN0MEJVQT", "entities": [{"start": 12, "end": 25, "type": "PERSON", "text": "Tenzin Dorjee"}, {"start": 40, "end": 51, "type": "IFSC", "text": "SBIN0MEJVQT"}]}
+{"id": 113, "text": "name,city\nNandini Iyer,Mysuru\nRohit Bansal,Jaipur", "entities": [{"start": 10, "end": 22, "type": "PERSON", "text": "Nandini Iyer"}, {"start": 30, "end": 42, "type": "PERSON", "text": "Rohit Bansal"}]}
+{"id": 114, "text": "Mr Prakash Jha of Ward 9, Kankarbagh Colony, Patna 800020 filed the complaint", "entities": [{"start": 3, "end": 14, "type": "PERSON", "text": "Prakash Jha"}, {"start": 18, "end": 57, "type": "ADDRESS", "text": "Ward 9, Kankarbagh Colony, Patna 800020"}]}
+{"id": 115, "text": "kal Shreyas Hegde ko call karna, wo 12th Main, Vidyanagar Layout, Davangere 577005 pe rehta hai", "entities": [{"start": 4, "end": 17, "type": "PERSON", "text": "Shreyas Hegde"}, {"start": 36, "end": 82, "type": "ADDRESS", "text": "12th Main, Vidyanagar Layout, Davangere 577005"}]}
+{"id": 116, "text": "Referred by Dr. Revathi Menon", "entities": [{"start": 16, "end": 29, "type": "PERSON", "text": "Revathi Menon"}]}
+{"id": 117, "text": "Patient Abdul Rahman was discharged on Friday", "entities": [{"start": 8, "end": 20, "type": "PERSON", "text": "Abdul Rahman"}]}
+{"id": 118, "text": "Contact Harish Shetty on 07070741374 or harish.shetty@kmcmanipal.edu", "entities": [{"start": 8, "end": 21, "type": "PERSON", "text": "Harish Shetty"}, {"start": 25, "end": 36, "type": "PHONE", "text": "07070741374"}, {"start": 40, "end": 68, "type": "EMAIL", "text": "harish.shetty@kmcmanipal.edu"}]}
+{"id": 119, "text": "Dispatch to Near Government High School, Hosahalli village, Harihar taluk 577601", "entities": [{"start": 12, "end": 80, "type": "ADDRESS", "text": "Near Government High School, Hosahalli village, Harihar taluk 577601"}]}
+{"id": 121, "text": "yaar Rahul Verma ka upi vikram.j@paytm hai, 500 bhej de", "entities": [{"start": 5, "end": 16, "type": "PERSON", "text": "Rahul Verma"}, {"start": 24, "end": 38, "type": "UPI", "text": "vikram.j@paytm"}]}
+{"id": 122, "text": "bhai order ID 7718341704 ka status batao, kal se pending hai", "entities": []}
+{"id": 123, "text": "mera aadhaar 9187 4633 1917 hai, update kar do please", "entities": [{"start": 13, "end": 27, "type": "AADHAAR", "text": "9187 4633 1917"}]}
+{"id": 124, "text": "PAN EXQHL2984D aur GST 24HPPTA2077M2Z9 dono verify karo", "entities": [{"start": 4, "end": 14, "type": "PAN", "text": "EXQHL2984D"}, {"start": 23, "end": 38, "type": "GSTIN", "text": "24HPPTA2077M2Z9"}]}
+{"id": 125, "text": "Divya Shetty - +91-7656515055 - divya.s@gmail.com", "entities": [{"start": 0, "end": 12, "type": "PERSON", "text": "Divya Shetty"}, {"start": 15, "end": 29, "type": "PHONE", "text": "+91-7656515055"}, {"start": 32, "end": 49, "type": "EMAIL", "text": "divya.s@gmail.com"}]}
+{"id": 126, "text": "sir mera account number nahi, UPI priya.s@oksbi pe bhej dijiye", "entities": [{"start": 34, "end": 47, "type": "UPI", "text": "priya.s@oksbi"}]}
+{"id": 127, "text": "Hi team, onboarding Arjun Mehta, PAN WAXHI5166S, mobile 65640 41042", "entities": [{"start": 20, "end": 31, "type": "PERSON", "text": "Arjun Mehta"}, {"start": 37, "end": 47, "type": "PAN", "text": "WAXHI5166S"}, {"start": 56, "end": 67, "type": "PHONE", "text": "65640 41042"}]}
+{"id": 128, "text": "tracking id 468535606883 par parcel kahan hai", "entities": []}
+{"id": 129, "text": "KYC done for Fatima Sheikh aadhaar 3067 9247 0829", "entities": [{"start": 13, "end": 26, "type": "PERSON", "text": "Fatima Sheikh"}, {"start": 35, "end": 49, "type": "AADHAAR", "text": "3067 9247 0829"}]}
+{"id": 130, "text": "call back on +91 77654 44463 aur WhatsApp pe 09861221387", "entities": [{"start": 13, "end": 28, "type": "PHONE", "text": "+91 77654 44463"}, {"start": 45, "end": 56, "type": "PHONE", "text": "09861221387"}]}
