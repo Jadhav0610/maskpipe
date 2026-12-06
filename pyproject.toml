@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "maskpipe"
 version = "0.1.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["typer", "fastapi", "uvicorn", "pyyaml", "spacy"]
 
 [project.optional-dependencies]
@@ -16,3 +16,6 @@ maskpipe = "maskpipe.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+maskpipe = ["policy/*.yaml"]

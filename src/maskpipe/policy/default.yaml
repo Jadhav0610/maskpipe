@@ -1,0 +1,35 @@
+# maskpipe policy. Each profile says how to treat text in one setting.
+# Actions: mask (replace with [TYPE]), hash (stable salted pseudonym),
+#          tokenize (<TYPE_1>, reversible by whoever holds the mapping), block (reject the text).
+# min_confidence: lower = fewer misses but more false alarms.
+version: 1
+profiles:
+  logs:                       # bulk files and application logs: recall first, fast, no spaCy
+    min_confidence: 0.4
+    use_ner: true
+    use_spacy: false
+    default_action: mask
+    actions:
+      AADHAAR: hash
+      PAN: hash
+      PHONE: hash
+      EMAIL: hash
+      UPI: hash
+      GSTIN: mask
+      IFSC: mask
+      PERSON: mask
+      ADDRESS: mask
+
+  llm_prompt:                 # text leaving the company: tokenize so the answer can be restored
+    min_confidence: 0.5
+    use_ner: true
+    use_spacy: true           # slower, but catches names the rules do not know
+    default_action: tokenize
+    actions:
+      AADHAAR: block          # government ID numbers never go to a model
+
+  csv_export:                 # data handed to other teams: irreversible masking everywhere
+    min_confidence: 0.5
+    use_ner: true
+    use_spacy: false
+    default_action: mask
