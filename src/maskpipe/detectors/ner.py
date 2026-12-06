@@ -56,7 +56,7 @@ def _clean_span(text, s, e):
     return (toks[0][0], toks[-1][1], [t[2].strip(".") for t in toks]) if toks else None
 
 
-def find_persons(text):
+def find_persons(text, extra=()):
     firsts, lasts = _load("first_names.txt"), _load("surnames.txt")
     found = []  # (start, end, conf)
     for rx in (_HONOR, _CUE):
@@ -71,7 +71,7 @@ def find_persons(text):
         hits = sum(t in firsts or t in lasts for t in cleaned[2])
         if hits:
             found.append((cleaned[0], cleaned[1], 0.6 if hits == 1 else 0.8))
-    found.sort(key=lambda x: (-x[2], x[0]))      # strongest evidence first, no overlaps
+    found.extend((s, e, c) for s, e, _, c in extra)      # strongest evidence first, no overlaps
     kept = []
     for s, e, c in found:
         if not any(s < ke and ks < e for ks, ke, _ in kept):
@@ -153,8 +153,12 @@ def find_addresses(text):
     return out
 
 
-def find(text):
+def find(text, use_spacy=False):
+    extra = ()
+    if use_spacy:
+        from maskpipe.detectors import spacy_ner
+        extra = spacy_ner.find(text)
     addresses = find_addresses(text)
-    persons = [p for p in find_persons(text)
+    persons = [p for p in find_persons(text, extra)
                if not any(p[0] < a[1] and a[0] < p[1] for a in addresses)]
     return persons + addresses

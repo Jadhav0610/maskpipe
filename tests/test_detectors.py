@@ -62,3 +62,14 @@ def test_person_span_excludes_honorific():
 def test_person_from_cue_without_gazetteer():
     t = "Dear Xylophon Qwerty, your policy is active"
     assert [t[s:e] for s, e, ty, _ in ner.find(t) if ty == "PERSON"] == ["Xylophon Qwerty"]
+
+def test_spacy_optional_person_source():
+    import pytest
+
+    pytest.importorskip("spacy")
+    from maskpipe.detectors import spacy_ner
+
+    if spacy_ner._nlp() is None:
+        pytest.skip("en_core_web_sm not installed")
+    t = "Zubair Lone met Gurmeet Arora in Mysuru."
+    assert any(t[s:e] == "Zubair Lone" for s, e, _, _ in spacy_ner.find(t))

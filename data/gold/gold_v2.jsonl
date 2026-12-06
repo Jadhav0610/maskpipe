@@ -1,0 +1,69 @@
+{"id": 3, "text": "INSERT INTO kyc(name, pan, mobile) VALUES ('Pranav Tendulkar', 'ORYAO8932Z', '9921742180');", "entities": [{"start": 44, "end": 60, "type": "PERSON", "text": "Pranav Tendulkar"}, {"start": 64, "end": 74, "type": "PAN", "text": "ORYAO8932Z"}, {"start": 78, "end": 88, "type": "PHONE", "text": "9921742180"}]}
+{"id": 4, "text": "curl -X POST /verify -d 'uid=879290810031&consent=Y'", "entities": [{"start": 29, "end": 41, "type": "AADHAAR", "text": "879290810031"}]}
+{"id": 5, "text": "| Name | PAN | Phone |\n|---|---|---|\n| Sunanda Bhide | HTAAK7938H | +91 87017 46814 |", "entities": [{"start": 39, "end": 52, "type": "PERSON", "text": "Sunanda Bhide"}, {"start": 55, "end": 65, "type": "PAN", "text": "HTAAK7938H"}, {"start": 68, "end": 83, "type": "PHONE", "text": "+91 87017 46814"}]}
+{"id": 6, "text": "Forwarded message: my UPI is priya.s@upi, ping me when done", "entities": [{"start": 29, "end": 40, "type": "UPI", "text": "priya.s@upi"}]}
+{"id": 7, "text": "Applicant UID no. 6019 1614 6108 (front side of card)", "entities": [{"start": 18, "end": 32, "type": "AADHAAR", "text": "6019 1614 6108"}]}
+{"id": 8, "text": "ಆಧಾರ್ ಸಂಖ್ಯೆ 2330 7666 1936", "entities": [{"start": 13, "end": 27, "type": "AADHAAR", "text": "2330 7666 1936"}]}
+{"id": 9, "text": "Thanks for registering. Your GST number 36KCJFA6123W1ZD has been saved.", "entities": [{"start": 40, "end": 55, "type": "GSTIN", "text": "36KCJFA6123W1ZD"}]}
+{"id": 10, "text": "cheque drawn on IFSC SBIN0D35L9M, A/c holder Zubair Lone", "entities": [{"start": 21, "end": 32, "type": "IFSC", "text": "SBIN0D35L9M"}, {"start": 45, "end": 56, "type": "PERSON", "text": "Zubair Lone"}]}
+{"id": 11, "text": "Please WhatsApp the signed form to +91-9832661663 today", "entities": [{"start": 35, "end": 49, "type": "PHONE", "text": "+91-9832661663"}]}
+{"id": 12, "text": "user_email=s.bhide@innoventa.in user_mobile=6494032699", "entities": [{"start": 11, "end": 31, "type": "EMAIL", "text": "s.bhide@innoventa.in"}, {"start": 44, "end": 54, "type": "PHONE", "text": "6494032699"}]}
+{"id": 13, "text": "Mera PAN card number DBECO4095J hai aur account PUNB0EEFNPA branch me hai", "entities": [{"start": 21, "end": 31, "type": "PAN", "text": "DBECO4095J"}, {"start": 48, "end": 59, "type": "IFSC", "text": "PUNB0EEFNPA"}]}
+{"id": 14, "text": "For donations: aslam786@upi (Google Pay / PhonePe)", "entities": [{"start": 15, "end": 27, "type": "UPI", "text": "aslam786@upi"}]}
+{"id": 15, "text": "approved by Rajeshwari Kamat; contact r.kamat@bankmail.co.in", "entities": [{"start": 12, "end": 28, "type": "PERSON", "text": "Rajeshwari Kamat"}, {"start": 38, "end": 60, "type": "EMAIL", "text": "r.kamat@bankmail.co.in"}]}
+{"id": 16, "text": "enrolment complete :: aadhaar=9297-9262-2435 :: mobile=7328367916", "entities": [{"start": 30, "end": 44, "type": "AADHAAR", "text": "9297-9262-2435"}, {"start": 55, "end": 65, "type": "PHONE", "text": "7328367916"}]}
+{"id": 17, "text": "Vendor master: GSTIN 27DBQHH6469P2ZZ | PAN QFXPE3789T", "entities": [{"start": 21, "end": 36, "type": "GSTIN", "text": "27DBQHH6469P2ZZ"}, {"start": 43, "end": 53, "type": "PAN", "text": "QFXPE3789T"}]}
+{"id": 18, "text": "DM me on +91 60245 89215 ya email tanmay.k@proton.me", "entities": [{"start": 9, "end": 24, "type": "PHONE", "text": "+91 60245 89215"}, {"start": 34, "end": 52, "type": "EMAIL", "text": "tanmay.k@proton.me"}]}
+{"id": 19, "text": "4758 9290 0755", "entities": [{"start": 0, "end": 14, "type": "AADHAAR", "text": "4758 9290 0755"}]}
+{"id": 20, "text": "phone no - 08009171452", "entities": [{"start": 11, "end": 22, "type": "PHONE", "text": "08009171452"}]}
+{"id": 21, "text": "Refund of Rs 899 initiated to VPA manju1987@oksbi", "entities": [{"start": 34, "end": 49, "type": "UPI", "text": "manju1987@oksbi"}]}
+{"id": 22, "text": "Please note down: ORLPX2551V / 09CNZPP9096M3ZB", "entities": [{"start": 18, "end": 28, "type": "PAN", "text": "ORLPX2551V"}, {"start": 31, "end": 46, "type": "GSTIN", "text": "09CNZPP9096M3ZB"}]}
+{"id": 23, "text": "mobile: 06911114656, alt mobile: 9778188049", "entities": [{"start": 8, "end": 19, "type": "PHONE", "text": "06911114656"}, {"start": 33, "end": 43, "type": "PHONE", "text": "9778188049"}]}
+{"id": 24, "text": "pay via kavya.rao@pthdfc before Friday", "entities": [{"start": 8, "end": 24, "type": "UPI", "text": "kavya.rao@pthdfc"}]}
+{"id": 26, "text": "Meter no 517974054296 read on 03/12/2026", "entities": []}
+{"id": 27, "text": "Pallet id 582577356438 moved to rack C4", "entities": []}
+{"id": 28, "text": "Gate pass 833639532277 issued at 09:40", "entities": []}
+{"id": 29, "text": "Rack position 5014217743 verified by night shift", "entities": []}
+{"id": 30, "text": "Drawing no NMUAV5975C revision B approved", "entities": []}
+{"id": 31, "text": "Lot BITPV4954U cleared quality check", "entities": []}
+{"id": 32, "text": "Library card 6902673043 expires next year", "entities": []}
+{"id": 33, "text": "Loyalty tier upgraded, points id 7201718513", "entities": []}
+{"id": 34, "text": "The customer entered 5742 0780 2345 but it failed the check digit", "entities": []}
+{"id": 35, "text": "Please enter your 12 digit number 463166277306 again", "entities": []}
+{"id": 36, "text": "Dr Reddy's Laboratories reported higher quarterly profit", "entities": []}
+{"id": 37, "text": "Sri Lanka tour package starts at Rs 54,999", "entities": []}
+{"id": 38, "text": "Mysore Sandal Soap sales rose in the festive season", "entities": []}
+{"id": 39, "text": "The cross-functional team will block the main road for the film shoot", "entities": []}
+{"id": 40, "text": "Sector 62 metro station has a new layout since Monday", "entities": []}
+{"id": 41, "text": "Extension 4471 is the IT helpdesk", "entities": []}
+{"id": 42, "text": "Version 3.14.159 shipped on 06/12/2026, hash 9f3c2b7a", "entities": []}
+{"id": 43, "text": "epoch 8985753113361 cpu=71% mem=4096MB", "entities": []}
+{"id": 44, "text": "Hello team, please review the attached deck before the 4 pm sync", "entities": []}
+{"id": 45, "text": "Thank You for choosing us. Warm Regards, Customer Care", "entities": []}
+{"id": 46, "text": "Case id 485405810 assigned to the platform group", "entities": []}
+{"id": 47, "text": "Mobile recharge pack 28 days, plan code 7586", "entities": []}
+{"id": 48, "text": "Bangalore Metro Rail Corporation announced a new purple line extension", "entities": []}
+{"id": 49, "text": "Kuvempu University convocation is on Saturday", "entities": []}
+{"id": 50, "text": "IP 192.168.197.71 blocked by firewall", "entities": []}
+{"id": 51, "text": "Waybill 70316028527 dispatched via surface", "entities": []}
+{"id": 53, "text": "Please ship to Pranav Tendulkar, Flat 7B, Lakeview Residency, Ashok Nagar, Mangaluru 575006", "entities": [{"start": 15, "end": 31, "type": "PERSON", "text": "Pranav Tendulkar"}, {"start": 33, "end": 91, "type": "ADDRESS", "text": "Flat 7B, Lakeview Residency, Ashok Nagar, Mangaluru 575006"}]}
+{"id": 54, "text": "Registered office: 2nd Floor, Brigade Gateway, Rajajinagar, Bengaluru 560010", "entities": [{"start": 19, "end": 76, "type": "ADDRESS", "text": "2nd Floor, Brigade Gateway, Rajajinagar, Bengaluru 560010"}]}
+{"id": 55, "text": "Dear Sunanda Bhide, your parcel is at the Sadashiv Peth, Pune 411030 hub", "entities": [{"start": 5, "end": 18, "type": "PERSON", "text": "Sunanda Bhide"}, {"start": 42, "end": 68, "type": "ADDRESS", "text": "Sadashiv Peth, Pune 411030"}]}
+{"id": 56, "text": "Nominee: Tanmay Kulkarni | Address: House 22, Gokul Layout, Hosur Road, Hubballi 580030", "entities": [{"start": 9, "end": 24, "type": "PERSON", "text": "Tanmay Kulkarni"}, {"start": 36, "end": 87, "type": "ADDRESS", "text": "House 22, Gokul Layout, Hosur Road, Hubballi 580030"}]}
+{"id": 57, "text": "Landlord Zubair Lone lives at Plot 9, Lal Chowk Extension, Srinagar 190001", "entities": [{"start": 9, "end": 20, "type": "PERSON", "text": "Zubair Lone"}, {"start": 30, "end": 74, "type": "ADDRESS", "text": "Plot 9, Lal Chowk Extension, Srinagar 190001"}]}
+{"id": 58, "text": "delivery address - A-12, Lajpat Vihar, New Delhi 110024, call before coming", "entities": [{"start": 19, "end": 55, "type": "ADDRESS", "text": "A-12, Lajpat Vihar, New Delhi 110024"}]}
+{"id": 59, "text": "Owner: Mr Harsha Vardhan, No. 18, 5th Main, Saraswathipuram, Mysuru 570009", "entities": [{"start": 10, "end": 24, "type": "PERSON", "text": "Harsha Vardhan"}, {"start": 26, "end": 74, "type": "ADDRESS", "text": "No. 18, 5th Main, Saraswathipuram, Mysuru 570009"}]}
+{"id": 60, "text": "Courier delivered to Shop 4, Ganesh Market, Station Road, Belagavi 590001 at noon", "entities": [{"start": 21, "end": 73, "type": "ADDRESS", "text": "Shop 4, Ganesh Market, Station Road, Belagavi 590001"}]}
+{"id": 61, "text": "signed by Rajeshwari Kamat on 02/12/2026", "entities": [{"start": 10, "end": 26, "type": "PERSON", "text": "Rajeshwari Kamat"}]}
+{"id": 62, "text": "met Zubair Ahmed Lone yesterday about the lease", "entities": [{"start": 4, "end": 21, "type": "PERSON", "text": "Zubair Ahmed Lone"}]}
+{"id": 63, "text": "Kavita and Nagesh Rao are joining the call", "entities": [{"start": 0, "end": 6, "type": "PERSON", "text": "Kavita"}, {"start": 11, "end": 21, "type": "PERSON", "text": "Nagesh Rao"}]}
+{"id": 64, "text": "Contact person: Imtiaz Pathan", "entities": [{"start": 16, "end": 29, "type": "PERSON", "text": "Imtiaz Pathan"}]}
+{"id": 65, "text": "Sold to: Bhavya Raghunath\nBill to: 14, Temple Road, Malleshwaram, Bengaluru 560003", "entities": [{"start": 9, "end": 25, "type": "PERSON", "text": "Bhavya Raghunath"}, {"start": 35, "end": 82, "type": "ADDRESS", "text": "14, Temple Road, Malleshwaram, Bengaluru 560003"}]}
+{"id": 66, "text": "Patient: Lavanya Krishnaswamy, age 34, attender Murali Krishnaswamy", "entities": [{"start": 9, "end": 29, "type": "PERSON", "text": "Lavanya Krishnaswamy"}, {"start": 48, "end": 67, "type": "PERSON", "text": "Murali Krishnaswamy"}]}
+{"id": 67, "text": "Plot 14, Kuvempu Nagar, Shivamogga (no PIN given) - client Rekha Bai", "entities": [{"start": 59, "end": 68, "type": "PERSON", "text": "Rekha Bai"}]}
+{"id": 68, "text": "yaha bhejo: H-45, Rajouri Garden, Delhi 110027, Gurmeet Arora ke naam pe", "entities": [{"start": 12, "end": 46, "type": "ADDRESS", "text": "H-45, Rajouri Garden, Delhi 110027"}, {"start": 48, "end": 61, "type": "PERSON", "text": "Gurmeet Arora"}]}
+{"id": 69, "text": "Customer Name: Aditi Phadke / Mobile: 07887791378", "entities": [{"start": 15, "end": 27, "type": "PERSON", "text": "Aditi Phadke"}, {"start": 38, "end": 49, "type": "PHONE", "text": "07887791378"}]}
+{"id": 70, "text": "Name : Venkata Subbarao", "entities": [{"start": 7, "end": 23, "type": "PERSON", "text": "Venkata Subbarao"}]}
+{"id": 71, "text": "Meghana Gowda, #56, 3rd Cross, JP Nagar 2nd Phase, Bengaluru 560078", "entities": [{"start": 0, "end": 13, "type": "PERSON", "text": "Meghana Gowda"}, {"start": 15, "end": 67, "type": "ADDRESS", "text": "#56, 3rd Cross, JP Nagar 2nd Phase, Bengaluru 560078"}]}
+{"id": 72, "text": "Interview panel: Dr Anirudh Hosmani, Prof Kalpana Joglekar", "entities": [{"start": 20, "end": 35, "type": "PERSON", "text": "Anirudh Hosmani"}, {"start": 42, "end": 58, "type": "PERSON", "text": "Kalpana Joglekar"}]}
+{"id": 73, "text": "Please call Shailesh Kothari on 88288 84469", "entities": [{"start": 12, "end": 28, "type": "PERSON", "text": "Shailesh Kothari"}, {"start": 32, "end": 43, "type": "PHONE", "text": "88288 84469"}]}

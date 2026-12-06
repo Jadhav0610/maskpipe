@@ -32,13 +32,13 @@ RULES = [
 ]
 _COMPILED = [(t, re.compile(p), v) for t, p, v in RULES]
 
-
-def detect(text, validate=True, use_context=True, min_conf=0.5, use_ner=False):
+def detect(text, validate=True, use_context=True, min_conf=0.5, use_ner=False, use_spacy=False):
     """Find PII spans.
 
     validate    checksum / structure validators (Verhoeff, PAN holder type, GSTIN check char...)
     use_context keyword-window confidence scoring; matches below min_conf are dropped
     use_ner     gazetteer + cue based PERSON and ADDRESS detection
+    use_spacy   also take PERSON spans from spaCy's pretrained model (needs en_core_web_sm)
     """
     cands = []
     for etype, rx, validator in _COMPILED:
@@ -51,8 +51,9 @@ def detect(text, validate=True, use_context=True, min_conf=0.5, use_ner=False):
     if use_context:
         cands = [replace(d, confidence=score(text, d)) for d in cands]
         cands = [d for d in cands if d.confidence >= min_conf]
-    if use_ner:
-        ner_found = [Detection(s, e, t, c) for s, e, t, c in ner.find(text) if c >= min_conf]
+    if use_ner or use_spacy:
+        ner_found = [Detection(s, e, t, c) for s, e, t, c in ner.find(text, use_spacy=use_spacy)
+                     if c >= min_conf]
         # NER spans are weaker than validated patterns: drop any that overlap one
         cands += [n for n in ner_found
                   if not any(n.start < p.end and p.start < n.end for p in cands)]
