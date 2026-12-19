@@ -1,0 +1,31 @@
+name: maskpipe personal-data check
+description: Fail the workflow if the repository contains Indian personal identifiers (Aadhaar, PAN, GSTIN, UPI...).
+inputs:
+  path:
+    description: File or folder to scan
+    default: "."
+  profile:
+    description: Policy profile
+    default: logs
+  exclude:
+    description: Space-separated glob patterns to skip, e.g. "tests/* data/*"
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install maskpipe
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SCAN_PROFILE: ${{ inputs.profile }}
+        SCAN_EXCLUDE: ${{ inputs.exclude }}
+      run: |
+        args=()
+        for pattern in $SCAN_EXCLUDE; do args+=(--exclude "$pattern"); done
+        maskpipe scan "$SCAN_PATH" --profile "$SCAN_PROFILE" --fail-on-found "${args[@]}"

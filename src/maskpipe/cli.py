@@ -1,4 +1,5 @@
 """maskpipe command line: scan and redact personal data in text files, logs, CSV and JSONL."""
+import fnmatch
 import json
 from collections import Counter
 from pathlib import Path
@@ -17,17 +18,43 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 
-TEXT_EXTS = {".txt", ".log", ".csv", ".tsv", ".jsonl", ".json", ".md", ".yaml", ".yml",
-             ".ini", ".cfg", ".env", ".sql"}
-SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__"}
+TEXT_EXTS = {".txt", ".log", ".csv", ".tsv", ".jsonl", ".json", ".md", ".yaml", ".yml", ".toml",
+             ".ini", ".cfg", ".conf", ".env", ".sql", ".xml", ".html", ".properties", ".sh",
+             ".ps1", ".py", ".js", ".ts", ".java", ".go", ".rb", ".php"}
+SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "build", "dist",
+             ".pytest_cache", ".ruff_cache", ".mypy_cache"}
+
+IGNORE_FILE = ".maskpipeignore"
 
 
-def _iter_files(path: Path):
+def _excludes(cli_patterns):
+    """Glob patterns from --exclude plus a .maskpipeignore file in the current folder."""
+    patterns = list(cli_patterns or [])
+    ignore = Path(IGNORE_FILE)
+    if ignore.is_file():
+        for line in ignore.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                patterns.append(line)
+    return [p + "*" if p.endswith("/") else p for p in patterns]
+
+
+def _is_excluded(path: Path, patterns) -> bool:
+    try:
+        rel = path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        rel = path.as_posix()
+    return any(fnmatch.fnmatch(rel, p) for p in patterns)
+
+
+def _iter_files(path: Path, patterns=()):
     if path.is_file():
         yield path
         return
     for p in sorted(path.rglob("*")):
-        if p.is_file() and p.suffix.lower() in TEXT_EXTS and not SKIP_DIRS & set(p.parts):
+        if (p.is_file() and p.suffix.lower() in TEXT_EXTS and not SKIP_DIRS & set(p.parts)
+                and not any(part.endswith(".egg-info") for part in p.parts)
+                and not _is_excluded(p, patterns)):
             yield p
 
 
@@ -51,11 +78,13 @@ def scan(
     policy: Annotated[Path | None, typer.Option(help="Custom policy YAML.")] = None,
     report: Annotated[Path | None, typer.Option(help="Write a JSON report (no raw values).")] = None,
     fail_on_found: Annotated[bool, typer.Option("--fail-on-found", help="Exit 1 if anything is found.")] = False,
+    exclude: Annotated[list[str] | None, typer.Option(help="Glob to skip, e.g. 'tests/*'. Repeatable.")] = None,
 ):
     """Find personal data without changing any file."""
     prof = _load_profile(profile, policy)
+    patterns = _excludes(exclude)
     totals, files_report, scanned = Counter(), [], 0
-    for f in _iter_files(path):
+    for f in _iter_files(path, patterns):
         found = []
         try:
             for n, line in _read_lines(f):
@@ -77,6 +106,34 @@ def scan(
         report.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         typer.echo(f"Report written to {report} (positions and types only, no raw values).")
     if fail_on_found and files_report:
+        raise typer.Exit(1)
+
+
+@app.command()
+def check(
+    files: Annotated[list[Path], typer.Argument(help="Files to check (pre-commit passes the staged ones).")],
+    profile: Annotated[str, typer.Option(help="Policy profile to use.")] = "logs",
+    policy: Annotated[Path | None, typer.Option(help="Custom policy YAML.")] = None,
+    exclude: Annotated[list[str] | None, typer.Option(help="Glob to skip, e.g. 'tests/*'. Repeatable.")] = None,
+):
+    """Exit 1 if any file contains personal data. Prints file:line and type, never the value."""
+    prof = _load_profile(profile, policy)
+    patterns = _excludes(exclude)
+    hits, bad_files = 0, set()
+    for f in files:
+        if not f.is_file() or _is_excluded(f, patterns):
+            continue
+        try:
+            for n, line in _read_lines(f):
+                for d in scan_text(line, prof):
+                    typer.echo(f"{f}:{n}: {d.type} (confidence {d.confidence:.2f})")
+                    hits += 1
+                    bad_files.add(f)
+        except UnicodeDecodeError:
+            continue
+    if hits:
+        typer.echo(f"maskpipe: {hits} possible personal-data hit(s) in {len(bad_files)} file(s). "
+                   f"Remove them, or exclude test fixtures with --exclude or {IGNORE_FILE}.", err=True)
         raise typer.Exit(1)
 
 

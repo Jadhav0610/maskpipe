@@ -6,10 +6,12 @@ build-backend = "setuptools.build_meta"
 name = "maskpipe"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["typer", "fastapi", "uvicorn", "pyyaml", "spacy"]
+dependencies = ["typer", "fastapi", "uvicorn", "pyyaml"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "faker"]
+nlp = ["spacy"]
+dev = ["pytest", "ruff", "faker", "httpx"]
+
 
 [project.scripts]
 maskpipe = "maskpipe.cli:app"
@@ -18,4 +20,4 @@ maskpipe = "maskpipe.cli:app"
 where = ["src"]
 
 [tool.setuptools.package-data]
-maskpipe = ["policy/*.yaml"]
+maskpipe = ["policy/*.yaml", "gazetteers/*.txt"]

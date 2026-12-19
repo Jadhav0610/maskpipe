@@ -1,0 +1,6 @@
+- id: maskpipe
+  name: maskpipe (block personal data)
+  description: Fail the commit if staged files contain Indian personal identifiers.
+  entry: maskpipe check
+  language: python
+  types: [text]

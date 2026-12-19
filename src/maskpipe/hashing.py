@@ -27,7 +27,7 @@ def get_salt() -> bytes:
 
 
 def normalize(etype: str, value: str) -> str:
-    """Canonical form so '2345 6789 0124' and '234567890124' get the same fingerprint."""
+    """Canonical form so spaced and unspaced versions of one number get the same fingerprint."""
     if etype in {"AADHAAR", "PHONE"}:
         digits = re.sub(r"\D", "", value)
         return digits[-10:] if etype == "PHONE" else digits

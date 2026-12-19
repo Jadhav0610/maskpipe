@@ -1,0 +1,10 @@
+name: pii-check
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./        # skips the folders listed in .maskpipeignore
+        with:
+          path: .

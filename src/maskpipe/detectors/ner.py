@@ -10,8 +10,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-GAZ = Path(__file__).resolve().parents[3] / "data" / "gazetteers"
-
+GAZ = Path(__file__).resolve().parents[1] / "gazetteers"   # shipped inside the package
 
 @lru_cache
 def _load(name):
@@ -62,8 +61,14 @@ def find_persons(text, extra=()):
     for rx in (_HONOR, _CUE):
         for m in rx.finditer(text):
             cleaned = _clean_span(text, m.start(1), m.end(1))
-            if cleaned and cleaned[2][0] not in NOT_NAMES:
-                found.append((cleaned[0], cleaned[1], 0.8))
+            if not cleaned or cleaned[2][0] in NOT_NAMES:
+                continue
+            toks = cleaned[2]
+            # "Mr X" is a strong signal on its own. A bare cue word ("name: Install" in a
+            # YAML file) needs two name tokens or a gazetteer hit before we call it a person.
+            if rx is _CUE and len(toks) < 2 and not any(t in firsts or t in lasts for t in toks):
+                continue
+            found.append((cleaned[0], cleaned[1], 0.8))
     for m in _SEQ.finditer(text):
         cleaned = _clean_span(text, m.start(), m.end())
         if not cleaned or len(cleaned[2]) < 2:
@@ -71,7 +76,8 @@ def find_persons(text, extra=()):
         hits = sum(t in firsts or t in lasts for t in cleaned[2])
         if hits:
             found.append((cleaned[0], cleaned[1], 0.6 if hits == 1 else 0.8))
-    found.extend((s, e, c) for s, e, _, c in extra)      # strongest evidence first, no overlaps
+    found.extend((s, e, c) for s, e, _, c in extra)
+    found.sort(key=lambda x: (-x[2], x[0]))      # strongest evidence first, no overlaps
     kept = []
     for s, e, c in found:
         if not any(s < ke and ks < e for ks, ke, _ in kept):
@@ -162,3 +168,4 @@ def find(text, use_spacy=False):
     persons = [p for p in find_persons(text, extra)
                if not any(p[0] < a[1] and a[0] < p[1] for a in addresses)]
     return persons + addresses
+

@@ -1,0 +1,7 @@
+# Synthetic test data and benchmark code deliberately contain fake personal data.
+tests/
+data/
+bench/
+docs/
+demo/
+scripts/

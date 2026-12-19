@@ -1,95 +1,127 @@
+"""HTTP service: /scan, /redact, /restore.
 
-"""FastAPI endpoints for Maskpipe PII detection and redaction."""
+Request bodies are never logged or stored. The only thing returned from your text is
+what you asked for: spans (type, position, confidence) or the redacted text.
+Environment: MASKPIPE_SALT (secret), MASKPIPE_POLICY (custom policy YAML),
+MASKPIPE_AUDIT_DB (write an audit trail), MASKPIPE_MAX_CHARS (request size limit).
+"""
+import dataclasses
+import os
+from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from maskpipe.audit.trail import AuditTrail
 from maskpipe.hashing import get_salt
-from maskpipe.policy.engine import get_profile
-from maskpipe.redact import TokenVault, redact_text, scan_text
+from maskpipe.redact import TokenVault, redact_text, restore, scan_text
 
+MAX_CHARS = int(os.environ.get("MASKPIPE_MAX_CHARS", "200000"))
 
 app = FastAPI(
-    title="Maskpipe API",
-    description="PII detection and redaction API",
-    version="1.0.0",
+    title="maskpipe",
+    version="0.1.0",
+    description="Detect and redact Indian personal data. Helps minimise exposure; "
+                "it does not make a system compliant with any law.",
 )
 
 
-class TextRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=100_000)
+@lru_cache
+def _policy():
+    from maskpipe.policy.engine import load_policy
+    return load_policy(os.environ.get("MASKPIPE_POLICY") or None)
+
+
+def _profile(name: str):
+    profiles = _policy()
+    if name not in profiles:
+        raise HTTPException(404, f"unknown profile {name!r}; available: {', '.join(sorted(profiles))}")
+    return profiles[name]
+
+
+class ScanRequest(BaseModel):
+    text: str = Field(max_length=MAX_CHARS)
     profile: str = "logs"
 
 
-def load_profile(profile_name: str):
-    """Load a policy profile or return a clear API error."""
-    try:
-        return get_profile(profile_name)
-    except (KeyError, ValueError, FileNotFoundError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+class RedactRequest(ScanRequest):
+    reversible: bool = Field(
+        False, description="Replace values with <TYPE_n> tokens and return the mapping "
+                           "(original values) so the caller can restore them later.")
 
 
-def detection_to_dict(detection):
-    """Convert a Detection object into JSON-friendly data."""
-    return {
-        "type": detection.type,
-        "start": detection.start,
-        "end": detection.end,
-        "confidence": round(detection.confidence, 3),
-    }
+class RestoreRequest(BaseModel):
+    text: str = Field(max_length=MAX_CHARS)
+    mapping: dict[str, str]
+
+
+class Span(BaseModel):
+    type: str
+    start: int
+    end: int
+    confidence: float
+    action: str | None = None
+
+
+class ScanResponse(BaseModel):
+    profile: str
+    count: int
+    detections: list[Span]
+
+
+class RedactResponse(BaseModel):
+    profile: str
+    text: str
+    blocked: bool
+    count: int
+    detections: list[Span]
+    mapping: dict[str, str] | None = None
+
+
+class RestoreResponse(BaseModel):
+    text: str
 
 
 @app.get("/health")
 def health():
-    """Check whether the API is running."""
-    return {"status": "healthy", "service": "maskpipe"}
+    return {"status": "ok", "profiles": sorted(_policy())}
 
 
-@app.post("/scan")
-def scan(request: TextRequest):
-    """Detect PII without changing the original text."""
-    profile = load_profile(request.profile)
-    detections = scan_text(request.text, profile)
-
-    return {
-        "profile": profile.name,
-        "total_detections": len(detections),
-        "detections": [
-            detection_to_dict(detection)
-            for detection in detections
-        ],
-    }
+@app.get("/profiles")
+def profiles():
+    return {name: {"min_confidence": p.min_confidence, "use_spacy": p.use_spacy,
+                   "default_action": p.default_action, "overrides": p.actions}
+            for name, p in _policy().items()}
 
 
-@app.post("/redact")
-def redact(request: TextRequest):
-    """Apply the selected policy profile to the supplied text."""
-    profile = load_profile(request.profile)
+@app.post("/scan", response_model=ScanResponse)
+def scan(req: ScanRequest):
+    prof = _profile(req.profile)
+    spans = [Span(type=d.type, start=d.start, end=d.end, confidence=round(d.confidence, 3),
+                  action=prof.action_for(d.type)) for d in scan_text(req.text, prof)]
+    return ScanResponse(profile=prof.name, count=len(spans), detections=spans)
 
-    result = redact_text(
-        request.text,
-        profile,
-        get_salt(),
-        vault=TokenVault(),
-        source="api",
-    )
 
-    response = {
-        "profile": profile.name,
-        "total_detections": len(result.detections),
-        "detections": [
-            detection_to_dict(detection)
-            for detection in result.detections
-        ],
-        "actions": result.actions,
-        "blocked": result.blocked,
-    }
+@app.post("/redact", response_model=RedactResponse)
+def redact(req: RedactRequest):
+    prof = _profile(req.profile)
+    if req.reversible:      # tokenize everything except what the policy blocks outright
+        prof = dataclasses.replace(
+            prof, default_action="tokenize",
+            actions={k: v for k, v in prof.actions.items() if v == "block"})
+    vault = TokenVault()
+    audit_path = os.environ.get("MASKPIPE_AUDIT_DB")
+    if audit_path:
+        with AuditTrail(audit_path) as trail:
+            res = redact_text(req.text, prof, get_salt(), vault=vault, audit=trail, source="api")
+    else:
+        res = redact_text(req.text, prof, get_salt(), vault=vault)
+    spans = [Span(type=d.type, start=d.start, end=d.end, confidence=round(d.confidence, 3), action=a)
+             for d, a in zip(res.detections, res.actions, strict=True)]
+    return RedactResponse(profile=prof.name, text=res.text, blocked=res.blocked, count=len(spans),
+                          detections=spans, mapping=vault.mapping if req.reversible else None)
 
-    # Never return text for a request containing a blocked entity.
-    if result.blocked:
-        response["text"] = None
-        response["message"] = "Request blocked by the selected security policy."
-        return response
 
-    response["text"] = result.text
-    return response
+@app.post("/restore", response_model=RestoreResponse)
+def restore_text(req: RestoreRequest):
+    return RestoreResponse(text=restore(req.text, req.mapping))
