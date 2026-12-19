@@ -8,9 +8,9 @@ from maskpipe.detectors.pattern import detect
     [
         ("Email: alex@example.com", "EMAIL"),
         ("Phone: 9876543210", "PHONE"),
-        ("PAN: ABCDE1234F", "PAN"),
+        ("PAN: ABCPE1234F", "PAN"),
         ("IFSC: SBIN0001234", "IFSC"),
-        ("Aadhaar: 234567890123", "AADHAAR"),
+        ("Aadhaar: 234567890124", "AADHAAR"),
     ],
 )
 def test_pii_detection(text, expected):
