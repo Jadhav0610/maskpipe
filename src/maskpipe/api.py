@@ -25,6 +25,10 @@ app = FastAPI(
                 "it does not make a system compliant with any law.",
 )
 
+@app.get("/", include_in_schema=False)
+def root():
+    return {"name": "maskpipe", "docs": "/docs", "health": "/health"}
+
 
 @lru_cache
 def _policy():
@@ -125,3 +129,5 @@ def redact(req: RedactRequest):
 @app.post("/restore", response_model=RestoreResponse)
 def restore_text(req: RestoreRequest):
     return RestoreResponse(text=restore(req.text, req.mapping))
+
+
